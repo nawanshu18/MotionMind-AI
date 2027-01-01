@@ -116,4 +116,21 @@ The end-to-end test is implemented to generate synthetic clips and voice/music t
 
 ## Demo verification status
 
-Requested artifact: `demo/motionmind_demo.mp4` with the adjacent full FFprobe report. It has not been generated because the Codex process PATH does not expose FFmpeg or FFprobe. No duration, resolution, codec, frame rate, stream or file-size metadata is asserted until an actual service run produces the file.
+### Verified run (2027-01-01)
+
+This Codex PowerShell session used `C:\Tools\ffmpeg\bin`. `ffmpeg -version` reported `ffmpeg version 9.1-full_build-www.gyan.dev`; `ffprobe -version` reported the same 9.1 build. The build reports libx264 and libass support.
+
+Ran `python -m pytest -q` from this module directory: **5 passed**. Generated two 3-second synthetic 640x360/24 fps clips, a 3-second synthetic voiceover WAV and a 3-second synthetic background-music WAV. Piper was not used or tested. Called the actual `compose_video()` with both clips in order, a cut then crossfade, both voiceover inputs, music at 0.08 volume, and two subtitle cues. The subtitles were burned into the output video. Then ran FFprobe and decoded the final MP4 fully with FFmpeg (`ffmpeg -v error -i demo\motionmind_demo.mp4 -f null NUL`, exit 0).
+
+Verified output:
+
+- MP4: `demo/motionmind_demo.mp4` (137,415 bytes)
+- Duration: 6.000 seconds (FFprobe format duration; video stream duration 5.500 seconds)
+- Resolution: 640x360
+- Frame rate: 24/1 (24 fps)
+- Video: H.264
+- Audio: AAC LC
+- Streams: one video and one audio stream
+- FFprobe report: `demo/ffprobe_report.json`
+
+Synthetic input evidence is saved alongside the output as `demo/scene_one.mp4`, `demo/scene_two.mp4`, `demo/voiceover.wav`, and `demo/background_music.wav`. These audio tones are test signals, not speech; Piper was not configured. The final MP4 was generated and successfully inspected, but audible speech quality and Piper narration remain unverified.
