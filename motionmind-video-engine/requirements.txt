@@ -1,0 +1,2 @@
+# Runtime uses Python standard library and external FFmpeg/FFprobe.
+pytest>=8.0

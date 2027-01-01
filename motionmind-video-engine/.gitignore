@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+output/*
+!output/.gitkeep
+assets/clips/*
+assets/music/*
+*.onnx
+*.onnx.json
+*.wav
+*.mp3
+*.mp4
