@@ -312,13 +312,24 @@ video_engine/
 │   ├── inspect_workflow.py
 │   └── inspect_videos.py
 ├── workflows/            # ComfyUI workflow JSON files
-│   └── wan22_5b_text_to_video_api.json
+│   ├── wan22_5b_text_to_video_api.json
+│   └── wan22_5b_image_to_video_api.json
 ├── outputs/              # Generated outputs
 │   ├── wan22_5b_text_to_video.mp4
 │   └── video_ComfyUI_00001_.mp4
 ├── models/               # Model files (empty - use ComfyUI models dir)
 ├── documentation/        # Reports
 │   └── wan22_test_report.md
+├── docs/                 # Documentation
+│   ├── architecture.md
+│   ├── workflows.md
+│   ├── api_integration.md
+│   ├── installation.md
+│   ├── testing.md
+│   ├── limitations.md
+│   ├── model_requirements.md
+│   ├── gpu_requirements.md
+│   └── generation_examples.md
 ├── AUDIT_REPORT.md       # This audit
 └── README.md             # This file
 ```
