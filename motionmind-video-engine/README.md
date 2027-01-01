@@ -83,7 +83,7 @@ Invalid inputs and processing failures raise `VideoCompositionError` with a spec
 
 ## Dependencies and installation
 
-Python 3.11+; runtime uses the standard library. Install test tooling with `python -m pip install -r requirements.txt`. Install FFmpeg and FFprobe using the OS package manager or an FFmpeg distribution, and ensure both executables are on PATH. Confirm with `ffmpeg -version` and `ffprobe -version`. Piper is optional unless narration text is used; configure `piper_executable` and `piper_model` or `PIPER_EXECUTABLE` and `PIPER_MODEL`.
+Python 3.11+; runtime uses the standard library. Install test tooling with `python -m pip install -r requirements.txt`. Install FFmpeg and FFprobe using the OS package manager or an FFmpeg distribution, and ensure both executables are on PATH. On Windows, add the directory containing both `ffmpeg.exe` and `ffprobe.exe` to the user PATH, then open a new PowerShell and run `ffmpeg -version` and `ffprobe -version`. In the current Codex execution environment on 2027-01-01, both commands were **not found**, and a search of `C:\` found no executable. Therefore no installed or tested FFmpeg/FFprobe version can be claimed here. The service requires a build with `libx264` and libass subtitles enabled. Piper is optional unless narration text is used; configure `piper_executable` and `piper_model` or `PIPER_EXECUTABLE` and `PIPER_MODEL`.
 
 ## FastAPI backend integration
 
@@ -110,4 +110,10 @@ async def compose(request: ComposeRequest):
 
 ## Integration test
 
-`python -m pytest -q tests/test_service_integration.py` generates two synthetic clips, voice/music WAVs, composes transitions and burned subtitles, then checks FFprobe streams, MP4 container, dimensions, FPS, duration and file size. It skips with a clear reason if FFmpeg/FFprobe are unavailable.
+Run from this directory with `python -m pytest -q tests`. On 2027-01-01 the observed result was **4 passed, 1 skipped**; the skipped case is the end-to-end FFmpeg composition test because FFmpeg and FFprobe were not accessible in the Codex environment. Running pytest from the repository root without adding this module directory to `PYTHONPATH` failed collection with `ModuleNotFoundError: video_engine`.
+
+The end-to-end test is implemented to generate synthetic clips and voice/music tones, compose two ordered scenes with crossfade and subtitles, and check MP4 streams, resolution, FPS, duration and size. It has **not been executed successfully** in this environment. No demo MP4 or FFprobe JSON evidence is available yet; Piper was not tested.
+
+## Demo verification status
+
+Requested artifact: `demo/motionmind_demo.mp4` with the adjacent full FFprobe report. It has not been generated because the Codex process PATH does not expose FFmpeg or FFprobe. No duration, resolution, codec, frame rate, stream or file-size metadata is asserted until an actual service run produces the file.
