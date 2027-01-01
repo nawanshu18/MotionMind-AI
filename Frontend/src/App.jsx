@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Create from "./pages/Create";
 import History from "./pages/History";
-import { generateVideo, getVideo } from "./api";
+import { generateVideo, getVideo, MOCK } from "./api";
 
 export default function App() {
   const [page, setPage] = useState("create");
@@ -55,6 +55,11 @@ export default function App() {
           </nav>
         </div>
       </header>
+      {MOCK && (
+        <p className="bg-sun px-4 py-2 text-center font-semibold text-ink">
+          Demo mode: videos are samples, not generated from your prompt.
+        </p>
+      )}
       <main className="mx-auto max-w-6xl px-4 py-8">
         {page === "create"
           ? <Create {...{ form, setForm, video, error, busy, generate }} />

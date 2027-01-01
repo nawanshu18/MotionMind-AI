@@ -4,22 +4,8 @@
     npm install
     npm run dev
 
-`.env` has VITE_USE_MOCK=true, so it works without a backend.
+Demo mode: create `.env` containing VITE_USE_MOCK=true. It shows sample clips only.
+Real mode: set VITE_USE_MOCK=false and run the team's backend.
 
-## Connect FastAPI
-    cd backend
-    pip install fastapi uvicorn
-    uvicorn main:app --reload --port 8000
-
-Set VITE_USE_MOCK=false in `.env` and restart `npm run dev`.
-
-## API contract (share with the backend developer)
-| Method | Path | Purpose |
-|---|---|---|
-| POST | /api/videos | Body: prompt, duration, aspect_ratio, style, language |
-| GET | /api/videos | History, newest first |
-| GET | /api/videos/{id} | Progress |
-| DELETE | /api/videos/{id} | Delete |
-
-Video object: the request fields plus id, status (queued, processing, completed, failed),
-progress (0-100), video_url, and optional error.
+## Backend integration
+Pending: API paths in `src/api.js` still need to match the team's backend contract.

@@ -1,17 +1,6 @@
-const MOCK = import.meta.env.VITE_USE_MOCK === "true";
-const SAMPLE = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
-const KEY = "motionmind-mock";
+import * as demo from "./mockApi";
 
-const read = () => JSON.parse(localStorage.getItem(KEY) || "[]");
-const write = (v) => localStorage.setItem(KEY, JSON.stringify(v));
-
-// Mock job progress is worked out from its age (about 10 seconds to finish)
-const advance = (job) => {
-  const progress = Math.min(100, Math.floor((Date.now() - job.created_at) / 100));
-  const done = progress === 100;
-  return { ...job, progress, status: done ? "completed" : "processing", video_url: done ? SAMPLE : null };
-};
-
+export const MOCK = import.meta.env.VITE_USE_MOCK === "true";
 async function request(path, options) {
   const res = await fetch(`/api${path}`, options);
   if (!res.ok) {
@@ -21,33 +10,20 @@ async function request(path, options) {
   return res.status === 204 ? null : res.json();
 }
 
+// TODO: match these paths and fields to the team's backend contract
 export async function generateVideo(settings) {
-  if (!MOCK)
-    return request("/videos", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(settings),
-    });
-  const job = { ...settings, id: crypto.randomUUID(), created_at: Date.now() };
-  write([job, ...read()]);
-  return advance(job);
+  if (MOCK) return demo.generateVideo(settings);
+  return request("/videos", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(settings),
+  });
 }
 
-export async function getVideo(id) {
-  if (!MOCK) return request(`/videos/${id}`);
-  const job = read().find((j) => j.id === id);
-  if (!job) throw new Error("Video not found");
-  return advance(job);
-}
-
-export async function listVideos() {
-  return MOCK ? read().map(advance) : request("/videos");
-}
-
-export async function deleteVideo(id) {
-  if (!MOCK) return request(`/videos/${id}`, { method: "DELETE" });
-  write(read().filter((j) => j.id !== id));
-}
+export const getVideo = async (id) => (MOCK ? demo.getVideo(id) : request(`/videos/${id}`));
+export const listVideos = async () => (MOCK ? demo.listVideos() : request("/videos"));
+export const deleteVideo = async (id) =>
+  MOCK ? demo.deleteVideo(id) : request(`/videos/${id}`, { method: "DELETE" });
 
 export async function downloadVideo(video) {
   try {

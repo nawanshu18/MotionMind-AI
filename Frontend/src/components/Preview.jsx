@@ -1,4 +1,4 @@
-import { downloadVideo } from "../api";
+import { downloadVideo, MOCK } from "../api";
 
 const FRAME = { "16:9": "aspect-video w-full", "9:16": "aspect-[9/16] h-[28rem]", "1:1": "aspect-square w-full max-w-md" };
 
@@ -21,6 +21,7 @@ export default function Preview({ video, ratio, busy }) {
           )}
         </div>
       </div>
+      {MOCK && done && <p className="mt-3 text-center font-semibold text-sun">Sample clip (demo mode)</p>}
       {busy && video && (
         <div className="mt-4">
           <div className="mb-1 flex justify-between text-sm">
@@ -33,7 +34,7 @@ export default function Preview({ video, ratio, busy }) {
       )}
       {done && (
         <button onClick={() => downloadVideo(video)} className="mt-4 w-full rounded-lg bg-sun py-3 font-semibold text-ink">
-          Download video
+          {MOCK ? "Download sample clip" : "Download video"}
         </button>
       )}
     </section>
