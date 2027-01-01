@@ -1,6 +1,6 @@
 const OPTIONS = {
-  duration: ["Video duration", [5, 10, 15, 30], (v) => `${v} seconds`],
-  style: ["Video style", ["Cinematic", "Animation", "3D render", "Realistic", "Watercolor"]],
+  duration: ["Video duration", [10, 15, 30, 60], (v) => `${v} seconds`],
+  style: ["Video style", ["cinematic", "Animation", "3D render", "Realistic", "Watercolor"]],
   language: ["Language", ["English", "Hindi", "Marathi", "Tamil", "Spanish", "French"]],
 };
 

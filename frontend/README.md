@@ -8,4 +8,7 @@ Demo mode: create `.env` containing VITE_USE_MOCK=true. It shows sample clips on
 Real mode: set VITE_USE_MOCK=false and run the team's backend.
 
 ## Backend integration
-Pending: API paths in `src/api.js` still need to match the team's backend contract.
+Run the team's backend on http://127.0.0.1:8000. Used routes: POST /api/generate,
+GET /api/jobs/{job_id}, GET /api/jobs/{job_id}/video/content.
+History is kept per browser because the backend has no list route.
+Video generation is unavailable until a real provider is connected.

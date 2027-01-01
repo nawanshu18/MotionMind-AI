@@ -1,26 +1,24 @@
-// Demo mode only: no video is generated. A sample clip stands in.
+// Demo mode only: nothing is planned or generated. Sample data stands in.
 const SAMPLE = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
-const KEY = "motionmind-mock";
-
+const KEY = "motionmind-demo";
 const read = () => JSON.parse(localStorage.getItem(KEY) || "[]");
 const write = (v) => localStorage.setItem(KEY, JSON.stringify(v));
 
-// Mock job progress is worked out from its age (about 10 seconds to finish)
 const advance = (job) => {
-  const progress = Math.min(100, Math.floor((Date.now() - job.created_at) / 100));
-  const done = progress === 100;
-  return { ...job, progress, status: done ? "completed" : "processing", video_url: done ? SAMPLE : null };
+  const done = Date.now() - job.created > 5000;
+  const scene = { scene_id: 1, duration_sec: job.duration, story_purpose: "Sample scene", visual_prompt: job.prompt, camera: "Sample", voiceover: "Sample voiceover" };
+  return { ...job, status: done ? "COMPLETED" : "PLANNING", scenes: done ? [scene] : [], video_url: done ? SAMPLE : null };
 };
 
 export function generateVideo(settings) {
-  const job = { ...settings, id: crypto.randomUUID(), created_at: Date.now() };
+  const job = { ...settings, id: crypto.randomUUID(), created: Date.now() };
   write([job, ...read()]);
   return advance(job);
 }
 
 export function getVideo(id) {
   const job = read().find((j) => j.id === id);
-  if (!job) throw new Error("Video not found");
+  if (!job) throw new Error("Job not found");
   return advance(job);
 }
 

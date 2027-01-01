@@ -1,39 +1,64 @@
 import * as demo from "./mockApi";
 
 export const MOCK = import.meta.env.VITE_USE_MOCK === "true";
+export const ACTIVE = ["PENDING", "PLANNING", "COMPOSING"];
+export const STATUS = {
+  PENDING: "Waiting to start", PLANNING: "Planning scenes", COMPLETED: "Scene plan ready",
+  APPROVED: "Plan approved", COMPOSING: "Composing video", FAILED: "Failed",
+};
+const KEY = "motionmind-jobs"; // the backend has no "list jobs" route, so IDs are kept here
+
+const readIds = () => {
+  try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
+};
+const writeIds = (ids) => localStorage.setItem(KEY, JSON.stringify(ids));
+
 async function request(path, options) {
   const res = await fetch(`/api${path}`, options);
+  const body = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new Error(typeof body.detail === "string" ? body.detail : `Request failed (${res.status})`);
+    const d = body.detail;
+    const message = typeof d === "string" ? d : Array.isArray(d) ? d.map((e) => e.msg).join(", ") : d?.message;
+    throw Object.assign(new Error(message || `Request failed (${res.status})`), { status: res.status });
   }
-  return res.status === 204 ? null : res.json();
+  return body;
 }
 
-// TODO: match these paths and fields to the team's backend contract
+const toView = (job) => ({
+  ...job,
+  id: job.job_id,
+  video_url: job.video_path ? `/api/jobs/${job.job_id}/video/content` : null,
+});
+
 export async function generateVideo(settings) {
   if (MOCK) return demo.generateVideo(settings);
-  return request("/videos", {
+  const { job } = await request("/generate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(settings),
   });
+  writeIds([job.job_id, ...readIds()]);
+  return toView(job);
 }
 
-export const getVideo = async (id) => (MOCK ? demo.getVideo(id) : request(`/videos/${id}`));
-export const listVideos = async () => (MOCK ? demo.listVideos() : request("/videos"));
-export const deleteVideo = async (id) =>
-  MOCK ? demo.deleteVideo(id) : request(`/videos/${id}`, { method: "DELETE" });
+export const getVideo = async (id) => (MOCK ? demo.getVideo(id) : toView(await request(`/jobs/${id}`)));
+
+export async function listVideos() {
+  if (MOCK) return demo.listVideos();
+  const jobs = await Promise.all(
+    readIds().map((id) => getVideo(id).catch((e) => {
+      if (e.status === 404) return null;
+      throw e;
+    }))
+  );
+  return jobs.filter(Boolean);
+}
+
+// Removes the job from this browser's list only; the backend has no delete route
+export const removeVideo = async (id) =>
+  MOCK ? demo.deleteVideo(id) : writeIds(readIds().filter((i) => i !== id));
 
 export async function downloadVideo(video) {
-  try {
-    const res = await fetch(video.video_url);
-    if (!res.ok) throw new Error();
-    const url = URL.createObjectURL(await res.blob());
-    const a = Object.assign(document.createElement("a"), { href: url, download: `motionmind-${video.id}.mp4` });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  } catch {
-    window.open(video.video_url, "_blank"); // fallback if CORS blocks the fetch
-  }
+  const a = Object.assign(document.createElement("a"), { href: video.video_url, download: `motionmind-${video.id}.mp4`, target: "_blank" });
+  a.click();
 }

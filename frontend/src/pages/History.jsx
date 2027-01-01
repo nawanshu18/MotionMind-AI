@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { listVideos, deleteVideo, downloadVideo } from "../api";
+import { listVideos, removeVideo, downloadVideo, STATUS } from "../api";
 
 export default function History({ onOpen, onDeleted }) {
   const [videos, setVideos] = useState(null);
@@ -15,7 +15,7 @@ export default function History({ onOpen, onDeleted }) {
   }, []);
 
   async function remove(id) {
-    try { await deleteVideo(id); onDeleted(id); load(); } catch (e) { setError(e.message); }
+    try { await removeVideo(id); onDeleted(id); load(); } catch (e) { setError(e.message); }
   }
 
   return (
@@ -30,13 +30,13 @@ export default function History({ onOpen, onDeleted }) {
             <div className="min-w-0">
               <p className="truncate font-semibold">{v.prompt}</p>
               <p className="text-sm text-ink/60">
-                {v.duration}s, {v.aspect_ratio}, {v.style}, {v.language}. Status: {v.status} {v.status === "processing" && `(${v.progress}%)`}
+                {v.duration}s, {v.aspect_ratio}, {v.style}, {v.language}. Status: {STATUS[v.status] || v.status}
               </p>
             </div>
             <div className="flex shrink-0 gap-4 font-semibold">
               <button onClick={() => onOpen(v)} className="text-brand">View</button>
-              {v.status === "completed" && <button onClick={() => downloadVideo(v)} className="text-brand">Download</button>}
-              <button onClick={() => remove(v.id)} className="text-red-700">Delete</button>
+              {v.video_url && <button onClick={() => downloadVideo(v)} className="text-brand">Download</button>}
+              <button onClick={() => remove(v.id)} className="text-red-700">Remove from list</button>
             </div>
           </li>
         ))}

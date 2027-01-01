@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 import Create from "./pages/Create";
 import History from "./pages/History";
-import { generateVideo, getVideo, MOCK } from "./api";
+import { generateVideo, getVideo, MOCK, ACTIVE } from "./api";
 
 export default function App() {
   const [page, setPage] = useState("create");
-  const [form, setForm] = useState({ prompt: "", duration: 5, aspect_ratio: "16:9", style: "Cinematic", language: "English" });
+  const [form, setForm] = useState({ prompt: "", duration: 10, aspect_ratio: "16:9", style: "cinematic", language: "English" });
   const [video, setVideo] = useState(null);
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
-  const busy = sending || video?.status === "queued" || video?.status === "processing";
+  const busy = sending || ACTIVE.includes(video?.status);
 
   // Poll the job until it completes or fails. Lives here so it survives page switches.
   useEffect(() => {
-    if (!video || !["queued", "processing"].includes(video.status)) return;
+    if (!video || !ACTIVE.includes(video.status)) return;
     let active = true;
     const timer = setTimeout(async () => {
       try {
