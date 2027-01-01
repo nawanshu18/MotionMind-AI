@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+
+# Generated videos and AI models
+outputs/*
+models/
+checkpoints/
+*.safetensors
+*.ckpt
+
+# System
+.DS_Store
+
+# IDE
+.vscode/
