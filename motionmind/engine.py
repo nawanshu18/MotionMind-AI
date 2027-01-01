@@ -33,6 +33,13 @@ from .exceptions import (
 
 logger = logging.getLogger(__name__)
 
+# Load .env file if present
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 
 class GenerationEngine:
     """
@@ -348,9 +355,13 @@ class GenerationEngine:
             wf_manager.apply_video_config(config)
 
             # Update workflow to use uploaded image
-            # This requires the workflow to have an image input node
+            # Connect the uploaded image to the LoadImage node (node 60)
             workflow = wf_manager.get_workflow()
-            # TODO: Connect input image to workflow (depends on specific workflow structure)
+            if "60" in workflow:
+                workflow["60"]["inputs"]["image"] = input_image
+                logger.info(f"Connected input image {input_image} to LoadImage node")
+            else:
+                logger.warning("LoadImage node (60) not found in workflow - image may not be used")
 
             # Save configured workflow
             workflow_path = self.config.outputs_dir / f"job_{job_id}_workflow.json"

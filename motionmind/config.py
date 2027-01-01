@@ -6,10 +6,32 @@ from pathlib import Path
 from typing import Optional, Dict, Any
 import uuid
 import logging
+import os
 
 from .exceptions import ConfigurationError
 
 logger = logging.getLogger(__name__)
+
+
+def get_env(key: str, default: str) -> str:
+    """Get environment variable with default."""
+    return os.getenv(key, default)
+
+
+def get_env_int(key: str, default: int) -> int:
+    """Get environment variable as integer with default."""
+    try:
+        return int(os.getenv(key, str(default)))
+    except ValueError:
+        return default
+
+
+def get_env_float(key: str, default: float) -> float:
+    """Get environment variable as float with default."""
+    try:
+        return float(os.getenv(key, str(default)))
+    except ValueError:
+        return default
 
 
 @dataclass
@@ -122,13 +144,13 @@ class ImageConfig(GenerationConfig):
 @dataclass
 class EngineConfig:
     """Global engine configuration."""
-    comfyui_url: str = "http://127.0.0.1:8188"
-    workflows_dir: Path = field(default_factory=lambda: Path("workflows"))
-    outputs_dir: Path = field(default_factory=lambda: Path("outputs"))
-    default_timeout: int = 1800  # 30 minutes
-    poll_interval: int = 5
-    max_retries: int = 3
-    log_level: str = "INFO"
+    comfyui_url: str = get_env("COMFYUI_URL", "http://127.0.0.1:8188")
+    workflows_dir: Path = field(default_factory=lambda: Path(get_env("WORKFLOWS_DIR", "workflows")))
+    outputs_dir: Path = field(default_factory=lambda: Path(get_env("OUTPUTS_DIR", "outputs")))
+    default_timeout: int = get_env_int("DEFAULT_TIMEOUT", 1800)  # 30 minutes
+    poll_interval: int = get_env_int("POLL_INTERVAL", 5)
+    max_retries: int = get_env_int("MAX_RETRIES", 3)
+    log_level: str = get_env("LOG_LEVEL", "INFO")
 
     def __post_init__(self):
         self.workflows_dir = Path(self.workflows_dir)

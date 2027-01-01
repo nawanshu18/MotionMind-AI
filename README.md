@@ -48,10 +48,34 @@ source .venv/bin/activate  # Linux/Mac
 # .venv\Scripts\activate   # Windows
 
 # Install dependencies
-pip install requests pymediainfo
+pip install -r requirements.txt
 
-# For API server (optional)
-pip install fastapi uvicorn pydantic
+# Configure environment (optional)
+cp .env.example .env
+# Edit .env with your settings
+```
+
+### Environment Configuration
+
+Copy `.env.example` to `.env` and customize:
+
+```bash
+# API Server (default port 8002)
+API_HOST=0.0.0.0
+API_PORT=8002
+
+# ComfyUI (default local)
+COMFYUI_URL=http://127.0.0.1:8188
+
+# Paths
+WORKFLOWS_DIR=workflows
+OUTPUTS_DIR=outputs
+
+# Generation defaults
+DEFAULT_TIMEOUT=1800
+POLL_INTERVAL=5
+MAX_RETRIES=3
+LOG_LEVEL=INFO
 ```
 
 ## Model Requirements
@@ -188,11 +212,13 @@ When FastAPI is installed, start the server:
 python -m motionmind.api
 ```
 
-Or with uvicorn directly:
+Or with uvicorn directly (default port 8002):
 
 ```bash
-uvicorn motionmind.api:create_app --factory --host 0.0.0.0 --port 8000
+uvicorn motionmind.api:create_app --factory --host 0.0.0.0 --port 8002
 ```
+
+The API port is configurable via `API_PORT` environment variable (default: 8002).
 
 ### API Endpoints
 
@@ -214,7 +240,7 @@ uvicorn motionmind.api:create_app --factory --host 0.0.0.0 --port 8000
 ### Example Request
 
 ```bash
-curl -X POST http://localhost:8000/api/v1/generate/video \
+curl -X POST http://localhost:8002/api/v1/generate/video \
   -H "Content-Type: application/json" \
   -d '{
     "prompt": "A cinematic car driving through a futuristic city",
@@ -233,7 +259,7 @@ curl -X POST http://localhost:8000/api/v1/generate/video \
   "status": "queued",
   "output_path": null,
   "error": null,
-  "prompt_id": "comfyui-prompt-id",
+  "prompt_id": "comfyui-prompt-uuid",
   "workflow_type": "text_to_video"
 }
 ```

@@ -9,6 +9,7 @@ from typing import Optional, List, Dict, Any
 from pathlib import Path
 import logging
 import uuid
+import os
 
 from .engine import GenerationEngine, create_engine, WorkflowType
 from .config import VideoConfig, ImageConfig, EngineConfig
@@ -16,6 +17,19 @@ from .job import JobStatus, JobResult
 from .exceptions import MotionMindError, ConfigurationError, WorkflowError
 
 logger = logging.getLogger(__name__)
+
+
+def get_env(key: str, default: str) -> str:
+    """Get environment variable with default."""
+    return os.getenv(key, default)
+
+
+def get_env_int(key: str, default: int) -> int:
+    """Get environment variable as integer with default."""
+    try:
+        return int(os.getenv(key, str(default)))
+    except ValueError:
+        return default
 
 
 # ============================================================
@@ -527,11 +541,15 @@ def main():
     engine = create_engine()
     app = create_app(engine)
 
+    host = os.getenv("API_HOST", "0.0.0.0")
+    port = int(os.getenv("API_PORT", "8002"))
+    log_level = os.getenv("LOG_LEVEL", "info")
+
     uvicorn.run(
         app,
-        host="0.0.0.0",
-        port=8000,
-        log_level="info",
+        host=host,
+        port=port,
+        log_level=log_level,
     )
 
 

@@ -70,6 +70,7 @@ class TestAPI(unittest.TestCase):
             "outputs": {}
         })
         self.engine.client.download_outputs = Mock(return_value=[])
+        self.engine.client.upload_image = Mock(return_value={"name": "input_image.png"})
 
         self.app = create_app(self.engine)
         self.client = TestClient(self.app)
