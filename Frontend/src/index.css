@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --color-ink: #171a2e;
+  --color-mist: #eef0f7;
+  --color-brand: #4338ca;
+  --color-sun: #f2b134;
+}
+
+body { @apply bg-mist text-ink font-sans; }
+button, a, select, textarea { @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+button { @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50; }
