@@ -1,0 +1,115 @@
+{
+  "_metadata": {
+    "model": "Wan 2.1 T2V-1.3B",
+    "mode": "text_to_video",
+    "resolution": "832x480",
+    "fps": 16,
+    "frames": 33,
+    "source": "Derived from official ComfyUI Wan example (comfyanonymous/ComfyUI_examples)",
+    "format": "ComfyUI API format (for POST /prompt)",
+    "injectable_nodes": {
+      "positive_prompt": {"node_id": "6", "input": "text"},
+      "negative_prompt": {"node_id": "7", "input": "text"},
+      "width":          {"node_id": "40", "input": "width"},
+      "height":         {"node_id": "40", "input": "height"},
+      "frames":         {"node_id": "40", "input": "length"},
+      "seed":           {"node_id": "3", "input": "seed"},
+      "steps":          {"node_id": "3", "input": "steps"},
+      "cfg":            {"node_id": "3", "input": "cfg"},
+      "model_file":     {"node_id": "37", "input": "unet_name"},
+      "vae_file":       {"node_id": "39", "input": "vae_name"},
+      "clip_file":      {"node_id": "38", "input": "clip_name"}
+    },
+    "required_model_files": {
+      "unet":  "wan2.1_t2v_1.3B_fp16.safetensors  ->  ComfyUI/models/diffusion_models/",
+      "vae":   "wan_2.1_vae.safetensors            ->  ComfyUI/models/vae/",
+      "clip":  "umt5_xxl_fp8_e4m3fn_scaled.safetensors  ->  ComfyUI/models/text_encoders/"
+    }
+  },
+  "37": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "wan2.1_t2v_1.3B_fp16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "38": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan",
+      "device": "default"
+    }
+  },
+  "39": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    }
+  },
+  "40": {
+    "class_type": "EmptyHunyuanLatentVideo",
+    "inputs": {
+      "width": 832,
+      "height": 480,
+      "length": 33,
+      "batch_size": 1
+    }
+  },
+  "48": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": ["37", 0],
+      "shift": 8.0
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["38", 0],
+      "text": "A beautiful landscape"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["38", 0],
+      "text": "blurry, low quality, static, text, watermark"
+    }
+  },
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["48", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["40", 0],
+      "seed": 0,
+      "control_after_generate": "randomize",
+      "steps": 30,
+      "cfg": 6.0,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["39", 0]
+    }
+  },
+  "9": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": ["8", 0],
+      "frame_rate": 16,
+      "loop_count": 0,
+      "filename_prefix": "motionmind_t2v",
+      "format": "video/h264-mp4",
+      "pingpong": false,
+      "save_output": true
+    }
+  }
+}

@@ -1,0 +1,73 @@
+# =============================================================================
+# MotionMind AI — Video Engine Dependencies
+# =============================================================================
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# Versions are pinned to what was verified working in Phase 4
+# on Python 3.13.0 / Windows 11.
+#
+# PyTorch is NOT listed here — install it separately after confirming
+# the GPU machine's CUDA version (Phase 6).
+#
+# For CUDA 12.1 (RTX 30xx / 40xx series, most common):
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#
+# For CUDA 12.4 (RTX 40xx / 50xx, newer drivers):
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+#
+# For CPU only (not recommended for generation — use for dev/test only):
+#   pip install torch torchvision torchaudio
+# =============================================================================
+
+# --- HTTP client for ComfyUI API communication ---
+httpx==0.29.0
+
+# --- Data validation ---
+pydantic==2.14.4
+pydantic-settings==2.17.0
+
+# --- Environment variable loading ---
+python-dotenv==1.2.5
+
+# --- Testing ---
+pytest==9.2.0
+pytest-asyncio==1.5.0
+pytest-mock==3.14.0
+
+# --- Hardware inspection ---
+psutil==7.2.2
+
+# --- Async support ---
+anyio==4.17.0
+
+# --- Rich terminal output ---
+rich==15.0.0
+
+# =============================================================================
+# Transitive dependencies (pinned for reproducibility)
+# =============================================================================
+annotated-types==0.9.0
+certifi==2026.11.20
+colorama==0.4.6
+h11==0.16.0
+httpcore==1.0.9
+idna==3.22
+iniconfig==2.3.1
+markdown-it-py==4.4.0
+mdurl==0.1.2
+packaging==26.4
+pluggy==1.7.0
+pydantic-core==2.50.5
+Pygments==2.21.1
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+
+# =============================================================================
+# NOT included (other team members' scope):
+#   - fastapi, uvicorn          → Nawanshu (main backend)
+#   - ffmpeg-python, moviepy    → Jayesh (video processing)
+#   - ollama, transformers      → Mukta (prompt processing)
+#   - React, Node, Tailwind     → Tanuja (frontend)
+# =============================================================================

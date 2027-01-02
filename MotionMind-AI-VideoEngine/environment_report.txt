@@ -1,0 +1,68 @@
+[PASS] Python version (3.13.0)
+[PASS] Import httpx (0.29.0)
+[PASS] Import pydantic (2.14.4)
+[PASS] Import pydantic_settings (2.17.0)
+[PASS] Import dotenv (unknown)
+[PASS] Import pytest (9.2.0)
+[PASS] Import pytest_mock (unknown)
+[PASS] Import psutil (7.2.2)
+[PASS] Import anyio (unknown)
+[PASS] Import rich (unknown)
+[PASS] stdlib: uuid
+[PASS] stdlib: json
+[PASS] stdlib: pathlib
+[PASS] stdlib: subprocess
+[PASS] stdlib: logging
+[PASS] stdlib: enum
+[PASS] stdlib: dataclasses
+[PASS] stdlib: typing
+[PASS] stdlib: os
+[PASS] stdlib: sys
+[PASS] stdlib: time
+[PASS] Import video_engine.models
+[PASS] Import video_engine.config
+[PASS] Import video_engine.logger
+[PASS] Import video_engine.engine
+[PASS] Import video_engine.model_config
+[PASS] Import video_engine.text_to_video
+[PASS] Import video_engine.image_to_video
+[PASS] Import video_engine.multi_scene
+[PASS] Import video_engine.generation_manager
+[PASS] Import video_engine.workflow_manager
+[PASS] Import video_engine.output_manager
+[PASS] Import comfyui.client
+[PASS] Import comfyui.connection
+[PASS] Import comfyui.queue_manager
+[PASS] Import comfyui.history
+[PASS] VideoEngine instantiates cleanly
+[PASS] Pydantic rejects width not divisible by 8
+[PASS] ProjectScenes validates and applies defaults
+[PASS] GenerationResult status logic correct
+[PASS] model_config: active model Wan 2.2 TI2V-5B, 832x480 valid
+[PASS] Settings load OK (ComfyUI URL: http://127.0.0.1:8188)
+[PASS] Directory exists: video_engine/
+[PASS] Directory exists: comfyui/
+[PASS] Directory exists: workflows/
+[PASS] Directory exists: models/
+[PASS] Directory exists: inputs/
+[PASS] Directory exists: outputs/
+[PASS] Directory exists: scripts/
+[PASS] Directory exists: tests/
+[PASS] Directory exists: docs/
+[PASS] File exists: README.md
+[PASS] File exists: .gitignore
+[PASS] File exists: .env
+[PASS] File exists: .env.example
+[PASS] File exists: requirements.txt
+[PASS] File exists: pytest.ini
+[PASS] File exists: architecture.md
+[PASS] File exists: model_comparison.md
+[PASS] File exists: installation.md
+[PASS] File exists: usage.md
+[PASS] FFprobe available: ffprobe version 9.1-full_build-www.gyan.dev Copyright (
+[WARN] pytest_mock version mismatch: expected 3.14.0, got unknown
+[WARN] anyio version mismatch: expected 4.17.0, got unknown
+[WARN] rich version mismatch: expected 15.0.0, got unknown
+[WARN] PyTorch not installed: Expected — install the correct CUDA version on the GPU machine in Phase 6
+
+Passed: 62  Failed: 0  Warnings: 4
