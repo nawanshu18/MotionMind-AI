@@ -1,0 +1,102 @@
+================================================================
+  MotionMind AI Video Engine — Hardware Report
+  Phase 2: Hardware Inspection
+================================================================
+
+================================================================
+  Operating System
+================================================================
+  System:                      Windows 11
+  Version:                     10.0.26300
+  Architecture:                AMD64
+
+================================================================
+  Python
+================================================================
+  Version:                     3.13.0
+  Implementation:              CPython
+  Executable:                  C:\Users\vaibh\OneDrive\Desktop\new project video gener
+
+================================================================
+  CPU
+================================================================
+  Model:                       12th Gen Intel(R) Core(TM) i5-12500H
+  Physical cores:              12
+  Logical cores:               16
+  Max frequency:               2500.0 MHz
+
+================================================================
+  System RAM
+================================================================
+  Total:                       15.69 GB
+  Available:                   4.93 GB
+  Used:                        10.77 GB
+
+================================================================
+  Disk Space
+================================================================
+  Drive:                       C:\
+  Total:                       279.01 GB
+  Free:                        6.14 GB
+
+================================================================
+  GPU
+================================================================
+  GPU 0:                       Intel(R) Iris(R) Xe Graphics [No CUDA]
+    Type:                      Intel
+    Driver version:            32.0.101.7088
+    VRAM (reported):           2.0 GB (2048 MB)
+    Compute capability:        N/A
+  NOTE: Intel(R) Iris(R) Xe Graphics does not support CUDA.
+        CUDA-based video generation models will not run on this GPU.
+
+================================================================
+  CUDA / PyTorch
+================================================================
+  PyTorch installed:           No
+  PyTorch is NOT installed yet.
+  Install after approving a model in Phase 3.
+
+================================================================
+  FFmpeg / FFprobe
+================================================================
+  FFmpeg available:            Yes
+  FFprobe available:           Yes
+  FFmpeg version:              ffmpeg version 9.1-full_build-www.gyan.dev Copyrig
+
+================================================================
+  Model Compatibility Assessment
+================================================================
+
+  No models are fully compatible with detected hardware.
+
+  INCOMPATIBLE models:
+
+    [--]  Wan 2.2 (full, 14B)
+          Reason: NO CUDA
+
+    [--]  Wan 2.2 (lite/1.3B)
+          Reason: NO CUDA
+
+    [--]  Wan 2.1 (14B)
+          Reason: NO CUDA
+
+    [--]  LTX-Video (2B)
+          Reason: NO CUDA
+
+    [--]  CogVideoX-5B
+          Reason: NO CUDA
+
+    [--]  AnimateDiff + SDXL (fallback)
+          Reason: NO CUDA
+
+================================================================
+  RECOMMENDATION
+================================================================
+
+  No fully compatible model found for your current hardware.
+  See incompatible models above for specific gaps.
+  Consider LTX-Video (lowest VRAM requirement: 6GB)
+  or AnimateDiff as a fallback.
+
+================================================================

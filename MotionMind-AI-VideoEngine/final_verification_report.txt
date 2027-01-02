@@ -1,0 +1,37 @@
+[PASS] Public API: all exports present, version 1.0.0, phase 12
+[PASS] Import video_engine.engine
+[PASS] Import video_engine.models
+[PASS] Import video_engine.config
+[PASS] Import video_engine.logger
+[PASS] Import video_engine.model_config
+[PASS] Import video_engine.text_to_video
+[PASS] Import video_engine.image_to_video
+[PASS] Import video_engine.multi_scene
+[PASS] Import video_engine.generation_manager
+[PASS] Import video_engine.workflow_manager
+[PASS] Import video_engine.output_manager
+[PASS] Import comfyui.client
+[PASS] Import comfyui.connection
+[PASS] Import comfyui.queue_manager
+[PASS] Import comfyui.history
+[PASS] Config loads from .env, MAX_VRAM_GB empty-string handled
+[PASS] Model config: active=Wan2.2-TI2V-5B, fallback=Wan2.1-T2V-1.3B
+[PASS] Workflow files: both present, load, validate, contain required nodes
+[PASS] VideoEngine instantiates, status reports correct model and dirs
+[PASS] ComfyUI check returns bool without raising (False expected — no GPU)
+[PASS] Input validation: all Pydantic contracts enforced
+[PASS] DRY_RUN T2V: returns COMPLETED with metadata
+[PASS] DRY_RUN I2V: returns COMPLETED with output path
+[PASS] DRY_RUN multi-scene: 3/3 complete, IDs correct, summary format valid
+[PASS] Bad workflow name: returns FAILED result, never raises
+[PASS] Missing image path: caught at validation layer, not at generation time
+[PASS] Output dict: all keys present, UUID format, metadata sub-keys correct
+[PASS] Multi-scene summary.output_paths: list of .mp4 strings for Jayesh
+[PASS] Scope boundary: no forbidden team-member packages imported
+[PASS] Project structure: all required files and dirs present
+[PASS] FFprobe available on PATH
+[NOTE] PyTorch not installed
+       Install the correct CUDA version on the GPU machine (see docs/installation.md).
+
+Passed: 32  Failed: 0  Notes: 1
+Status: COMPLETE

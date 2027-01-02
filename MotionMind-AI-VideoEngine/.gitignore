@@ -1,0 +1,133 @@
+# =============================================================================
+# MotionMind AI — Video Engine .gitignore
+# =============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.whl
+pip-wheel-metadata/
+share/python-wheels/
+.installed.cfg
+MANIFEST
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.virtualenv/
+
+# --- Environment variables (secrets) ---
+.env
+# Keep .env.example in version control — it is the template, not the secret file
+
+# --- Generated video outputs ---
+# Do NOT commit generated videos — they can be large
+outputs/*.mp4
+outputs/*.avi
+outputs/*.mov
+outputs/*.mkv
+outputs/*.webm
+outputs/*.gif
+outputs/*.json
+# Keep the directory itself tracked via .gitkeep
+!outputs/.gitkeep
+
+# --- Input files ---
+# Input images used during development/testing can be large
+inputs/*.png
+inputs/*.jpg
+inputs/*.jpeg
+inputs/*.webp
+inputs/*.bmp
+inputs/*.tiff
+!inputs/.gitkeep
+
+# --- AI model weights ---
+# These are extremely large and must not be committed
+models/*.safetensors
+models/*.ckpt
+models/*.pt
+models/*.pth
+models/*.bin
+models/*.gguf
+# Keep the README and documentation
+!models/README.md
+
+# --- ComfyUI workflow outputs ---
+# Workflow JSON files ARE committed (they are configuration, not large data)
+# But any auto-generated workflow temp files are excluded
+workflows/*.tmp
+
+# --- Pytest and test cache ---
+.pytest_cache/
+.cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.py,cover
+nosetests.xml
+test-results/
+junit.xml
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*.ipynb
+
+# --- IDE and editor ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Logs ---
+*.log
+logs/
+*.log.*
+
+# --- Temporary files ---
+*.tmp
+*.temp
+temp/
+tmp/
+
+# --- ComfyUI related ---
+# If ComfyUI is installed locally inside this project (not recommended)
+comfyui_install/
+
+# --- CUDA / GPU cache ---
+.nv/
+*.ptx
+*.cubin
+
+# --- Windows specific ---
+$RECYCLE.BIN/
+*.lnk
+
+# --- FFmpeg binaries (if downloaded locally) ---
+ffmpeg.exe
+ffprobe.exe
+ffplay.exe
